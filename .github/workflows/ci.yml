@@ -27,6 +27,20 @@ jobs:
           setpiece --version
           setpiece --help
 
+  # The matrix above runs without numpy and scipy, so it skips the pitch
+  # mapping. This job runs those tests.
+  pitch-mapping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Run tests with numpy and scipy
+        run: |
+          python -m pip install --quiet numpy scipy
+          python -m unittest discover -s tests -t . -v
+
   no-footage-committed:
     runs-on: ubuntu-latest
     steps:

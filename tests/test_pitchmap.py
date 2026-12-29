@@ -53,7 +53,8 @@ class FitTest(unittest.TestCase):
             pitchmap.fit(image, pitch[:20], degree=2)
 
 
-@unittest.skipIf(np is None, "numpy is not installed")
+@unittest.skipIf(np is None or pitchmap.linear_sum_assignment is None,
+                 "numpy or scipy is not installed")
 class AlignmentTest(FitTest):
     def frames(self, count=30, people=20, clutter=3, missing=2, seed=3):
         """Frames where the two sets are shuffled, incomplete and cluttered."""
